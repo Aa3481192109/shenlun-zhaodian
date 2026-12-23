@@ -15,13 +15,13 @@
   只是记录不跨设备同步。两人号码不要写进本文件，只在打开网页时输入。
 -->
 <style>
-:root{--bg:#f4f2ec;--surface:#fdfdfa;--text:#1c1c1e;--dim:#6b6f76;--border:#e6e4dc;--accent:#1f4e9c;--on-accent:#fff;--radius:12px;--hl-user:#d3e6f9;--hl-line:#d2452f;--red:#b23a2e}
-@media (prefers-color-scheme:dark){:root{--bg:#141414;--surface:#1e1e1e;--text:#f0efe9;--dim:#9ca3af;--border:#33322e;--accent:#6ea8e8;--on-accent:#0b1c33;--red:#e08a7d}}
+:root{--bg:#f1e6cb;--surface:#fbf3dc;--text:#2a2418;--dim:#7d7057;--border:#e0d0ab;--accent:#1f4e9c;--on-accent:#fff;--radius:12px;--hl-user:#d3e6f9;--hl-line:#d2452f;--red:#b23a2e}
+/* 泛黄纸张感：深色模式下也保持暖黄纸面 */
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
 main{max-width:42rem;margin:0 auto;padding:0 1rem 8rem}
-h1{font-size:1.5rem;margin:1.5rem 0 .25rem}
-h2{font-size:1.1rem;margin:1.6rem 0 .5rem}
+h1{font-size:1.5rem;margin:1.5rem 0 .25rem;font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","SimSun",serif;font-weight:700}
+h2{font-size:1.1rem;margin:1.6rem 0 .5rem;font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","SimSun",serif;font-weight:700}
 .dim{color:var(--dim);font-size:.875rem}
 .card{background:var(--surface);border-radius:var(--radius);padding:.85rem 1rem;margin-top:.75rem}
 input[type=text],input[type=password]{flex:1;min-width:0;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:var(--radius);padding:.65rem .75rem;font-size:1rem;outline:none}
@@ -40,7 +40,7 @@ button:disabled{opacity:.45}
 .tabs button{padding:.5rem .25rem;font-size:.9rem}
 .tabs button.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
 .tabs .sub{display:block;font-size:.72rem;opacity:.85}
-.material-text{font-family:"Songti SC","STSong","SimSun",serif;font-size:17.5px;line-height:1.95;background:#fdfcf7;color:#161616;border-radius:var(--radius);padding:1rem;user-select:none;-webkit-user-select:none}
+.material-text{font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;font-size:18.5px;font-weight:500;line-height:2.05;letter-spacing:.01em;background:#f8eed3;color:#211c12;border:1px solid var(--border);border-radius:var(--radius);padding:1rem;user-select:none;-webkit-user-select:none}
 .material-text p{text-indent:2em;margin:0 0 .9em;overflow-wrap:anywhere}
 .hl-user,.hl-answer{color:#161616;padding-top:.27em;padding-bottom:.27em}
 .hl-user{background-color:var(--hl-user)}
@@ -50,7 +50,8 @@ button:disabled{opacity:.45}
 .hl-answer.hl-line-start.hl-line-end{background-image:radial-gradient(circle closest-side,var(--hl-line) 96%,transparent),radial-gradient(circle closest-side,var(--hl-line) 96%,transparent),linear-gradient(var(--hl-line),var(--hl-line));background-size:1.8px 1.8px,1.8px 1.8px,calc(100% - 1.8px) 1.8px;background-position:0 calc(100% - 1px),100% calc(100% - 1px),50% calc(100% - 1px)}
 .hl-start{border-top-left-radius:5px;border-bottom-left-radius:5px}
 .hl-end{border-top-right-radius:5px;border-bottom-right-radius:5px}
-.answer-summary{color:#161616;background:#fdfcf7;border-radius:4px;padding:0 .2rem;text-decoration-line:underline;text-decoration-color:var(--hl-line);text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-skip-ink:none}
+.point-mark{display:inline-flex;align-items:center;justify-content:center;width:1.45em;height:1.45em;border-radius:50%;background:#c0392b;color:#fff;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:.68em;font-weight:700;line-height:1;vertical-align:.22em;margin-right:.22em;text-indent:0;user-select:none;-webkit-user-select:none}
+.answer-summary{color:#211c12;background:#f8eed3;border-radius:4px;padding:0 .2rem;text-decoration-line:underline;text-decoration-color:var(--hl-line);text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-skip-ink:none}
 #ball{position:fixed;z-index:40;width:58px;height:58px;border-radius:50%;border:none;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);display:none;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
 #ball .inner{width:42px;height:42px;border:2px solid rgba(255,255,255,.7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600}
 .bottombar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom));display:none}
@@ -549,14 +550,14 @@ function renderQuestion(){
       + '<span class="hl-user hl-answer hl-start hl-end hl-line-start hl-line-end" style="padding-left:.25rem;padding-right:.25rem">标对</span> 淡蓝底加红线；'
       + '<span class="hl-user hl-start hl-end" style="padding-left:.25rem;padding-right:.25rem">多标</span> 只有淡蓝底、没有红线；'
       + '<span class="hl-answer hl-line-start hl-line-end" style="padding-left:.25rem;padding-right:.25rem">漏标</span> 只有红线、没有淡蓝底（字一直是黑的）。'
-      + "你共标"+result.selectedChars+"字，正确出处共"+result.answerChars+"字。</p>"
+      + "材料里每处正确答案开头有红色圆圈编号（一、二、三…），第几个圈就是第几个采点，和下面逐点批改的点号一一对应；同一采点多处出处标同一个号。"+ "你共标"+result.selectedChars+"字，正确出处共"+result.answerChars+"字。</p>"
       + '<p style="line-height:1.7;margin:.5rem 0 0"><strong>批改总评：</strong>'+esc(result.comment)+"</p></div>";
   }
   html += "<h2>给定材料"+q.materialIndex+'</h2><div id="material" class="material-text"></div>';
   if (result){
     html += '<h2>逐点批改</h2><p class="dim">每点先看你标了什么，再看正确答案，最后看分扣在哪。</p>'
       + result.points.map((p,i) =>
-        '<div class="card point"><p style="font-weight:600;margin:0">点'+CN[i]+" "+esc(p.title)
+        '<div class="card point"><p style="font-weight:600;margin:0"><span class="point-mark">'+CN[i]+'</span>点'+CN[i]+" "+esc(p.title)
         + ' <span class="dim">（应得'+fmtScore(p.score)+"分，实得<strong>"+fmtScore(p.earned)+"分</strong>"
         + (p.score-p.earned>0 ? "，扣"+fmtScore(roundHalf(p.score-p.earned))+"分" : "") + "）</span></p>"
         + "<p>你标的：" + (p.selectedText ? esc(p.selectedText) : '<span class="dim">这一段你基本没标。</span>') + "</p>"
@@ -580,6 +581,13 @@ function renderMaterial(paragraphs){
   const el = $("material");
   if (!el) return;
   const answer = result ? setFromRanges(result.points.flatMap(p => p.ranges)) : null;
+  const marks = new Map();
+  if (result) result.points.forEach((p, pi) => {
+    for (const [a] of p.ranges){
+      if (!marks.has(a)) marks.set(a, []);
+      if (!marks.get(a).includes(pi)) marks.get(a).push(pi);
+    }
+  });
   let offset = 0, html = "";
   for (const para of paragraphs){
     const start = offset; offset += para.length + 1;
@@ -594,7 +602,10 @@ function renderMaterial(paragraphs){
       if (inA){ cls.push("hl-answer");
         if (!answer.has(start+ci-1)) cls.push("hl-line-start");
         if (!answer.has(start+ci+1)) cls.push("hl-line-end"); }
-      return '<span data-idx="'+(start+ci)+'"'+(cls.length?' class="'+cls.join(" ")+'"':"")+">"+esc(ch)+"</span>";
+      const mark = marks.has(start+ci)
+        ? marks.get(start+ci).map(pi => '<span class="point-mark" title="第'+CN[pi]+'个采点">'+CN[pi]+"</span>").join("")
+        : "";
+      return mark + '<span data-idx="'+(start+ci)+'"'+(cls.length?' class="'+cls.join(" ")+'"':"")+">"+esc(ch)+"</span>";
     }).join("") + "</p>";
   }
   el.innerHTML = html;
