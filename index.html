@@ -682,8 +682,8 @@ function updateBall(){
   $("ballLabel").textContent = annotate ? "标" : "划";
   if (ballPos){ ball.style.left = ballPos.x+"px"; ball.style.top = ballPos.y+"px";
                 ball.style.right = "auto"; ball.style.bottom = "auto"; }
-  else { ball.style.right = "16px"; ball.style.bottom = "110px";
-         ball.style.left = "auto"; ball.style.top = "auto"; }
+  else { ball.style.left = "16px"; ball.style.bottom = "110px";
+         ball.style.right = "auto"; ball.style.top = "auto"; }
 }
 ball.addEventListener("pointerdown", e => {
   const rect = ball.getBoundingClientRect();
