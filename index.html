@@ -68,6 +68,11 @@ textarea{width:100%;min-height:9rem;border:1px solid var(--border);background:va
 pre.tpl{white-space:pre-wrap;word-break:break-all;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.75rem;font-size:.78rem;line-height:1.6;max-height:16rem;overflow:auto}
 .statline{font-size:.85rem;line-height:1.7}
 .errlist{color:var(--red);font-size:.875rem;line-height:1.7;padding-left:1.2rem}
+/* 电脑端：内容限宽居中，左右留白适中；手机端保持全宽不变 */
+@media (min-width:768px){
+  main{max-width:960px;padding:0 2rem 8rem}
+  .bottombar .in{max-width:960px}
+}
 </style>
 </head>
 <body>
